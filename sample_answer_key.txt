@@ -1,0 +1,19 @@
+SRI RAMAKRISHNA ENGINEERING COLLEGE
+AUTONOMOUS EXAMINATIONS
+B.E / B.TECH DEGREE EXAMINATIONS
+
+1. Define operating system kernel. (1)
+The kernel is the core component of an operating system that manages CPU scheduling, memory allocation, and hardware device communication.
+
+6. (a) Explain paging in memory management. (3)
+Paging divides physical memory into fixed-size blocks called frames.
+Logical memory is divided into blocks of the same size called pages.
+A page table maps logical page numbers to physical frame numbers without requiring contiguous memory allocation.
+
+18. Explain the working of TCP three-way handshake and congestion control mechanisms. (10)
+The client sends a SYN segment with an initial sequence number to initiate a connection.
+The server responds with a SYN-ACK segment acknowledging the client sequence number and sending its own sequence number.
+The client sends an ACK segment to establish a reliable full-duplex connection.
+Slow start increases the congestion window exponentially until reaching the slow start threshold.
+Congestion avoidance increases the congestion window linearly once the threshold is crossed.
+Fast retransmit resends lost packets upon receiving three duplicate acknowledgments without waiting for timeout.
