@@ -1,0 +1,20 @@
+[
+  {
+    "id": "EUN-2026-SEM-0001",
+    "student_id": "1",
+    "student_name": "Venkat",
+    "teacher_id": "123",
+    "examination_id": "1",
+    "semester_id": "5",
+    "subject_id": "1",
+    "answer_sheet_id": "ANS-925858C2",
+    "answer_key_id": "",
+    "rubric_id": "",
+    "status": "In Progress",
+    "created_at": "2026-12-24T13:45:39.194251+00:00",
+    "assigned_at": "2026-12-24T13:45:39.194260+00:00",
+    "submitted_at": null,
+    "evaluation": null,
+    "started_at": "2026-12-24T13:45:52.075363+00:00"
+  }
+]

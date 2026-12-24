@@ -37,21 +37,49 @@ Gemini Vision OCR.
    Add your Gemini API key to `.env` only if you want Gemini Vision OCR. The
    `.env` file is ignored by Git and must never be committed.
 
-4. Start the server:
+4. Build the React admin frontend:
 
    ```powershell
-   python -m uvicorn backend.app:app --reload --host 127.0.0.1 --port 8000
+   cd frontend
+   npm install
+   npm run build
+   cd ..
    ```
 
-5. Open <http://127.0.0.1:8000> in your browser.
+5. Start the server:
+
+   ```powershell
+   python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8081
+   ```
+
+6. Open <http://127.0.0.1:8081> for the login and React admin application.
+
+The existing teacher dashboard remains at
+<http://127.0.0.1:8081/teacher/> and the evaluator remains at
+<http://127.0.0.1:8081/evaluator/>.
+
+For Vite development, run `npm run dev` inside `frontend/` and open
+<http://127.0.0.1:5173>. Vite proxies `/api` to port 8081.
+
+## Environment variables
+
+Copy `.env.example` to `.env` and configure:
+
+- `EUNOMIA_ADMIN_USERNAME`: admin login username.
+- `EUNOMIA_ADMIN_PASSWORD`: admin login password.
+- `EUNOMIA_TEACHER_USERNAME`: demo teacher login username.
+- `EUNOMIA_TEACHER_PASSWORD`: demo teacher login password.
+- `EUNOMIA_AUTH_SECRET`: session-token signing secret.
+- `GEMINI_API_KEY`: optional Gemini Vision OCR key.
+- `EUNOMIA_OCR_MODEL`: optional Gemini OCR model.
 
 ## Teacher Pipeline
 
-- Open <http://127.0.0.1:8000> for the teacher dashboard.
+- Open <http://127.0.0.1:8081/teacher/> for the teacher dashboard.
 - Select an allocated answer sheet to open the existing evaluator with that
   PDF and answer key preloaded.
 - The original evaluator remains available at
-  <http://127.0.0.1:8000/evaluator/>.
+  <http://127.0.0.1:8081/evaluator/>.
 - Teacher-approved marks and reduced-mark reasons are stored locally in the
   browser. Submitted results are retained by the temporary FastAPI repository
   in `backend/teacher_pipeline/`.

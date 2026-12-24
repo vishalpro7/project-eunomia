@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EUNOMIA - Teacher Dashboard</title>
+  <link rel="stylesheet" href="/teacher/styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span>E</span><strong>EUNOMIA</strong></div>
+    <nav><button class="nav-item active">Dashboard</button><button class="nav-item" id="completedNav">Submitted</button></nav>
+    <button class="nav-item teacher-logout" id="teacherLogout" type="button">Logout</button>
+  </aside>
+  <main>
+    <header class="topbar"><div><small>TEACHER WORKSPACE</small><h1>Allocated Answer Sheets</h1></div><div class="teacher"><span>MR</span><div><strong>Mr. Ramirez</strong><small>Evaluator</small></div></div></header>
+    <section class="content">
+      <div class="stats">
+        <article><span class="icon blue">▦</span><div><small>Total allocated</small><strong id="allocatedCount">0</strong></div></article>
+        <article><span class="icon amber">○</span><div><small>Pending</small><strong id="pendingCount">0</strong></div></article>
+        <article><span class="icon violet">◷</span><div><small>In progress</small><strong id="progressCount">0</strong></div></article>
+        <article><span class="icon green">✓</span><div><small>Completed</small><strong id="completedCount">0</strong></div></article>
+      </div>
+      <section class="panel">
+        <div class="panel-head"><div><h2 id="listTitle">My Allocations</h2><small id="listSubtitle">Answer sheets assigned to you</small></div><div class="filters"><input id="searchInput" type="search" placeholder="Search student or paper..." /><select id="statusFilter"><option value="all">All statuses</option><option value="not_started">Pending</option><option value="in_progress">In progress</option><option value="completed">Completed</option></select></div></div>
+        <div id="paperList"></div>
+      </section>
+    </section>
+  </main>
+  <script src="/teacher/app.js"></script>
+</body>
+</html>

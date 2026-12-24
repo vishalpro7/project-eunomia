@@ -1,0 +1,23 @@
+[
+  {
+    "examination_id": "1",
+    "examination_name": "Sem",
+    "academic_year": "2025 - 2026",
+    "semester": "5",
+    "subject": "Computer Network",
+    "subject_code": "20CS214",
+    "maximum_marks": "50",
+    "examination_date": "2026-12-24",
+    "id": "1",
+    "created_at": "2026-12-24T13:43:51.539154+00:00",
+    "updated_at": "2026-12-24T13:43:51.702141+00:00",
+    "answer_key": {
+      "id": "ANSWER_KEY-60CC9E0D",
+      "file_name": "1_65034cfa.pdf"
+    },
+    "rubric": {
+      "id": "RUBRIC-65AD7924",
+      "file_name": "1_ff849fd7.pdf"
+    }
+  }
+]

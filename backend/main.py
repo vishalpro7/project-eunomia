@@ -47,6 +47,8 @@ from backend.schemas import (  # noqa: E402
     RubricItemInput,
 )
 from backend.teacher_pipeline.routes import router as teacher_router
+from backend.app.api.routes.auth import router as auth_router
+from backend.app.api.routes.admin import router as admin_router
 
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 CROP_DIR.mkdir(parents=True, exist_ok=True)
@@ -61,6 +63,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(teacher_router)
+app.include_router(auth_router)
+app.include_router(admin_router)
 
 STORED_RUBRICS: Dict[str, List[RubricItemInput]] = {}
 grader: Optional[LocalSemanticGrader] = None
@@ -264,5 +268,11 @@ def evaluate_question(req: EvaluateRequest) -> EvaluateResponse:
 
 if EVALUATOR_DIR.exists():
     app.mount("/evaluator", StaticFiles(directory=str(EVALUATOR_DIR), html=True), name="evaluator")
-if FRONTEND_DIR.exists():
+TEACHER_DIR = FRONTEND_DIR / "teacher"
+if TEACHER_DIR.exists():
+    app.mount("/teacher", StaticFiles(directory=str(TEACHER_DIR), html=True), name="teacher")
+REACT_DIST_DIR = FRONTEND_DIR / "dist"
+if REACT_DIST_DIR.exists():
+    app.mount("/", StaticFiles(directory=str(REACT_DIST_DIR), html=True), name="frontend")
+elif FRONTEND_DIR.exists():
     app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")

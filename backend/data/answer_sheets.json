@@ -1,0 +1,14 @@
+[
+  {
+    "id": "ANS-925858C2",
+    "student_id": "1",
+    "examination_id": "1",
+    "semester_id": "5",
+    "subject_id": "1",
+    "original_file": "ANS-925858C2.pdf",
+    "upload_timestamp": "2026-12-24T13:45:28.356918+00:00",
+    "assignment_status": "assigned",
+    "assigned_teacher_id": "123",
+    "assigned_at": "2026-12-24T13:45:39.195784+00:00"
+  }
+]

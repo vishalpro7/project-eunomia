@@ -33,3 +33,8 @@ crops/
 .DS_Store
 Thumbs.db
 
+# Frontend dependencies and generated build files
+frontend/node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+
