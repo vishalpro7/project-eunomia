@@ -19,6 +19,7 @@ from fastapi.staticfiles import StaticFiles
 BASE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BASE_DIR.parent
 FRONTEND_DIR = PROJECT_ROOT / "frontend"
+EVALUATOR_DIR = FRONTEND_DIR / "evaluator"
 UPLOAD_DIR = BASE_DIR / "uploads"
 CROP_DIR = BASE_DIR / "crops"
 
@@ -45,6 +46,7 @@ from backend.schemas import (  # noqa: E402
     PageBoxInput,
     RubricItemInput,
 )
+from backend.teacher_pipeline.routes import router as teacher_router
 
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 CROP_DIR.mkdir(parents=True, exist_ok=True)
@@ -58,6 +60,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(teacher_router)
 
 STORED_RUBRICS: Dict[str, List[RubricItemInput]] = {}
 grader: Optional[LocalSemanticGrader] = None
@@ -157,6 +160,29 @@ async def upload_answer_key(file: UploadFile = File(...)) -> AnswerKeyUploadResp
     )
 
 
+@app.post("/api/load-answer-key", response_model=AnswerKeyUploadResponse)
+def load_answer_key(key_name: str = "sample_answer_key.txt") -> AnswerKeyUploadResponse:
+    safe_name = Path(key_name).name
+    key_path = PROJECT_ROOT / safe_name
+    if not key_path.exists():
+        key_path = UPLOAD_DIR / safe_name
+    if not key_path.exists():
+        raise HTTPException(status_code=404, detail="Answer key file not found.")
+
+    raw_text = read_answer_key_text(key_path)
+    parsed = split_answer_key_into_rubrics(raw_text)
+    if not parsed:
+        raise HTTPException(status_code=400, detail="Could not detect numbered questions in the answer key.")
+
+    STORED_RUBRICS.clear()
+    STORED_RUBRICS.update(parsed)
+    return AnswerKeyUploadResponse(
+        key_name=safe_name,
+        questions_found=sorted(STORED_RUBRICS.keys()),
+        rubrics_by_question=STORED_RUBRICS,
+    )
+
+
 @app.get("/api/rubric/{question_id}", response_model=List[RubricItemInput])
 def get_question_rubric(question_id: str) -> List[RubricItemInput]:
     qid = question_id.strip().lower()
@@ -236,5 +262,7 @@ def evaluate_question(req: EvaluateRequest) -> EvaluateResponse:
     )
 
 
+if EVALUATOR_DIR.exists():
+    app.mount("/evaluator", StaticFiles(directory=str(EVALUATOR_DIR), html=True), name="evaluator")
 if FRONTEND_DIR.exists():
     app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")

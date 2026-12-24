@@ -45,6 +45,17 @@ Gemini Vision OCR.
 
 5. Open <http://127.0.0.1:8000> in your browser.
 
+## Teacher Pipeline
+
+- Open <http://127.0.0.1:8000> for the teacher dashboard.
+- Select an allocated answer sheet to open the existing evaluator with that
+  PDF and answer key preloaded.
+- The original evaluator remains available at
+  <http://127.0.0.1:8000/evaluator/>.
+- Teacher-approved marks and reduced-mark reasons are stored locally in the
+  browser. Submitted results are retained by the temporary FastAPI repository
+  in `backend/teacher_pipeline/`.
+
 ## Usage
 
 1. Upload a student PDF or image.
